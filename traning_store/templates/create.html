@@ -185,8 +185,9 @@
                                     {%script%}
                                     <script>
   document.getElementById('confirmOrderBtn').addEventListener('click', function () {
-    ym(104157420, 'reachGoal', 'Zakaz');
-  });
+  console.log('CLICK: reachGoal called');
+  ym(104157420, 'reachGoal', 'Zakaz');
+});
 </script>
 {%endscript%}
                                 </div>

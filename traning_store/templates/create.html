@@ -182,7 +182,7 @@
                                     <button type="submit" id="confirmOrderBtn" class="btn btn-success btn-lg w-100 py-3">
                                         ✅ Подтвердить заказ
                                     </button>
-                                    <script nonce="{{ request.csp_nonce }}">
+                                    <script>
   document.getElementById('confirmOrderBtn').addEventListener('click', function () {
   console.log('CLICK: reachGoal called');
   console.log('ym typeof:', typeof ym);

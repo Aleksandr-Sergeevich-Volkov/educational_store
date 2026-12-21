@@ -182,8 +182,7 @@
                                     <button type="submit" id="confirmOrderBtn" class="btn btn-success btn-lg w-100 py-3">
                                         ✅ Подтвердить заказ
                                     </button>
-                                    {%script%}
-                                    <script>
+                                    <script nonce="{{ request.csp_nonce }}">
   document.getElementById('confirmOrderBtn').addEventListener('click', function () {
   console.log('CLICK: reachGoal called');
   console.log('ym typeof:', typeof ym);
@@ -192,7 +191,6 @@
   ym(104157420, 'reachGoal', 'Zakaz');
 });
 </script>
-{%endscript%}
                                 </div>
                             </form>
                         </div>

@@ -88,7 +88,7 @@
                     </div>
                 </div>
 
-                <!-- Форма заказа_1 -->
+                <!-- Форма заказа_1_ -->
                 <div class="col-12 col-md-6 mb-4">
                     <div class="card">
                         <div class="card-header bg-success text-white">
@@ -181,17 +181,24 @@
                                 <div class="mt-4">
                                     <button type="submit" id="confirmOrderBtn" class="btn btn-success btn-lg w-100 py-3">
                                         ✅ Подтвердить заказ
-                                    
+                                    </button>
                                     <script nonce="{{ request.csp_nonce }}">
-  document.getElementById('confirmOrderBtn').addEventListener('click', function () {
-  console.log('CLICK: reachGoal called');
-  console.log('ym typeof:', typeof ym);
-  console.log('calling reachGoal with Zakaz');
-  console.log('reachGoal called');
-  ym(104157420, 'reachGoal', 'Zakaz');
-});
+   document.addEventListener('DOMContentLoaded', function () {
+    var form = document.querySelector('form.order-form');
+    if (!form) return;
+    var sent = false;
+    form.addEventListener('submit', function (e) {
+      if (sent) return;
+      e.preventDefault();          // останавливаем мгновенную отправку
+      sent = true;
+      ym(104157420, 'reachGoal', 'Zakaz', {}, function () {
+        form.submit();             // отправляем форму после цели
+      });
+      setTimeout(function () { form.submit(); }, 500);  // страховка
+    });
+  });
 </script>
-</button>
+
                                 </div>
                             </form>
                         </div>

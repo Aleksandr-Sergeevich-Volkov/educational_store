@@ -88,7 +88,7 @@
                     </div>
                 </div>
 
-                <!-- Форма заказа_1_2_ -->
+                <!-- Форма заказа_1_2 -->
                 <div class="col-12 col-md-6 mb-4">
                     <div class="card">
                         <div class="card-header bg-success text-white">
@@ -184,19 +184,19 @@
                                     </button>
                                     <script nonce="{{ request.csp_nonce }}">
    document.addEventListener('DOMContentLoaded', function () {
-    var form = document.querySelector('form.order-form');
-    if (!form) return;
-    var sent = false;
-    form.addEventListener('submit', function (e) {
-      if (sent) return;
-      e.preventDefault();          // останавливаем мгновенную отправку
-      sent = true;
-      ym(104157420, 'reachGoal', 'Zakaz', {}, function () {
-        form.submit();             // отправляем форму после цели
-      });
-      setTimeout(function () { form.submit(); }, 500);  // страховка
+  var btn = document.getElementById('confirmOrderBtn');
+  if (!btn) return;
+  var sent = false;
+  btn.addEventListener('click', function (e) {
+    if (sent) return;
+    e.preventDefault();
+    sent = true;
+    ym(104157420, 'reachGoal', 'Zakaz', {}, function () {
+      btn.closest('form').submit();
     });
-  });
+    setTimeout(function () { btn.closest('form').submit(); }, 500);
+  }, true);  // ← фаза захвата
+});
 </script>
 
                                 </div>

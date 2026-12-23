@@ -88,7 +88,7 @@
                     </div>
                 </div>
 
-                <!-- Форма заказа_!_@_ -->
+                <!-- Форма заказа_!_@_# -->
                 <div class="col-12 col-md-6 mb-4">
                     <div class="card">
                         <div class="card-header bg-success text-white">
@@ -183,8 +183,10 @@
                                         ✅ Подтвердить заказ
                                     </button>
                                     <script nonce="{{ request.csp_nonce }}">
+                                    console.log('script start');
    document.addEventListener('DOMContentLoaded', function () {
     var btn = document.getElementById('confirmOrderBtn');
+     console.log('DOMContentLoaded');
     if (!btn) return;
     var sent = false;
     btn.addEventListener('click', function (e) {

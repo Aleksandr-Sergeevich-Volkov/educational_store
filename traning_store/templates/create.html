@@ -184,6 +184,8 @@
                                     </button>
                                     <script nonce="{{ request.csp_nonce }}">
   console.log('HELLO JS');
+  console.log('ym typeof:', typeof ym);
+  ym(104157420, 'reachGoal', 'Zakaz');
 </script>
                                     <script nonce="{{ request.csp_nonce }}">
                                     console.log('script start');

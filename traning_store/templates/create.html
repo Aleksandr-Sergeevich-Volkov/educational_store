@@ -88,7 +88,7 @@
                     </div>
                 </div>
 
-                <!-- Форма заказа_!_@_#_$_%_ -->
+                <!-- Форма заказа_!_@_#_$_% -->
                 <div class="col-12 col-md-6 mb-4">
                     <div class="card">
                         <div class="card-header bg-success text-white">
@@ -183,9 +183,15 @@
                                         ✅ Подтвердить заказ
                                     </button>
                                     <script nonce="{{ request.csp_nonce }}">
-  console.log('HELLO JS');
-  console.log('ym typeof:', typeof ym);
-  ym(104157420, 'reachGoal', 'Zakaz');
+console.log('HELLO JS');
+  function init() {
+    console.log('init fired');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 </script>
                                     <script nonce="{{ request.csp_nonce }}">
                                     console.log('script start');

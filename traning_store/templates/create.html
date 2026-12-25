@@ -184,8 +184,9 @@
                                     </button>
                                     <script nonce="{{ request.csp_nonce }}">
 console.log('HELLO JS');
-  function init() {
-    console.log('init fired');
+function init() {
+    var btn = document.getElementById('confirmOrderBtn');
+    console.log('btn:', btn);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

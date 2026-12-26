@@ -88,7 +88,7 @@
                     </div>
                 </div>
 
-                <!-- Форма заказа_!_@_#_$_%_^_&_ -->
+                <!-- Форма заказа_!_@_#_$_%_^_& -->
                 <div class="col-12 col-md-6 mb-4">
                     <div class="card">
                         <div class="card-header bg-success text-white">
@@ -186,8 +186,15 @@
   function init() {
     var btn = document.getElementById('confirmOrderBtn');
     if (!btn) return;
+    var sent = false;
     btn.addEventListener('click', function (e) {
-      console.log('CLICK: handler fired');
+      if (sent) return;
+      e.preventDefault();
+      sent = true;
+      ym(104157420, 'reachGoal', 'Zakaz', {}, function () {
+        btn.closest('form').submit();
+      });
+      setTimeout(function () { btn.closest('form').submit(); }, 500);
     }, true);
   }
   if (document.readyState === 'loading') {
@@ -195,28 +202,7 @@
   } else {
     init();
   }
-</script>
-                                    <script nonce="{{ request.csp_nonce }}">
-                                    console.log('script start');
-   document.addEventListener('DOMContentLoaded', function () {
-    var btn = document.getElementById('confirmOrderBtn');
-     console.log('DOMContentLoaded');
-    if (!btn) return;
-    var sent = false;
-    btn.addEventListener('click', function (e) {
-      console.log('CLICK: handler fired');   // ← проверка
-      if (sent) return;
-      e.preventDefault();
-      sent = true;
-      console.log('calling reachGoal');
-      ym(104157420, 'reachGoal', 'Zakaz', {}, function () {
-        console.log('reachGoal callback');
-        btn.closest('form').submit();
-      });
-      setTimeout(function () { btn.closest('form').submit(); }, 500);
-    }, true);
-  });
-</script>
+</script>                                    
 
                                 </div>
                             </form>

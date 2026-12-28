@@ -248,10 +248,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 <!-- Автоопределение -->
                 <div class="text-center mt-3">
-                    <button class="btn btn-link" onclick="detectCity()">
-                        <i class="fas fa-location-arrow me-1"></i>
-                        Определить автоматически
-                    </button>
+                    <button class="btn btn-link" id="detectCityBtn">
+    <i class="fas fa-location-arrow me-1"></i>
+    Определить автоматически_
+</button>
+
+<script nonce="{{ request.csp_nonce }}">
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('detectCityBtn');
+    if (btn) btn.addEventListener('click', detectCity);
+  });
+</script>
                 </div>
             </div>
         </div>

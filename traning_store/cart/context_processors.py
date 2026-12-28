@@ -69,7 +69,7 @@ def weather(request):
     if not API_key:
         return {"city_temp": ""}
 
-    coordinates = {"Химки": [55.897, 37.4297], "Хайнань": [20.0334, 110.32398]}
+    coordinates = {"Химки": [55.897, 37.4297], "Хатанга": [71.980467, 102.483419]}
     lang = "ru"
     city_temp = {}
 
